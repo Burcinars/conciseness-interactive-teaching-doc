@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conciseness Teaching Document</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --bg-soft: #ece7dc;
+      --surface: #fffdf9;
+      --ink: #1f2831;
+      --muted: #4e5d6a;
+      --line: #d2c8b8;
+      --primary: #225b75;
+      --primary-hover: #1a485d;
+      --focus: #b67624;
+      --accent-a: #e9f0f6;
+      --accent-b: #f6f1e6;
+      --accent-c: #eee8f5;
+      --shadow: 0 10px 26px rgba(23, 28, 31, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { font-size: 18px; }
+
+    body {
+      margin: 0;
+      font-family: "Atkinson Hyperlegible", "Verdana", "Tahoma", sans-serif;
+      color: var(--ink);
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      background:
+        radial-gradient(circle at 12% 0%, #f2dec0 0 13%, transparent 13%),
+        radial-gradient(circle at 84% 16%, #d4e2ea 0 10%, transparent 10%),
+        linear-gradient(125deg, var(--bg), var(--bg-soft));
+      min-height: 100vh;
+      padding: 20px 14px 72px;
+    }
+
+    .lesson {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .top {
+      padding: clamp(18px, 3vw, 32px);
+      background: linear-gradient(120deg, #f7f1e6, #ecf3f6);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      margin: 0 0 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Georgia", serif;
+      line-height: 1.28;
+    }
+
+    h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+    h2 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); }
+
+    p { margin: 0; max-width: 70ch; }
+
+    .meta {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-wrap {
+      padding: 14px clamp(16px, 3vw, 30px);
+      border-bottom: 1px solid var(--line);
+      background: #f9f6f0;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .progress {
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      background: #e7dfd1;
+      overflow: hidden;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #2e6f89, #28596c);
+      transition: width 250ms ease-out;
+    }
+
+    .page {
+      display: none;
+      padding: clamp(16px, 2.8vw, 30px);
+      animation: fadeIn 230ms ease-out;
+      gap: 14px;
+    }
+
+    .page.active { display: grid; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .concept {
+      border: 1px solid var(--line);
+      border-left: 4px solid #486784;
+      border-radius: 10px;
+      background: var(--accent-a);
+      padding: 12px 14px;
+    }
+
+    .exercise {
+      border: 1px solid var(--line);
+      border-left: 4px solid #7f6b43;
+      border-radius: 10px;
+      background: var(--accent-b);
+      padding: 12px 14px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .label {
+      margin: 0;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .sentence {
+      background: #fff;
+      border: 1px solid #d4cab9;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice,
+    .btn {
+      min-height: 44px;
+      border-radius: 9px;
+      font: inherit;
+    }
+
+    .choice {
+      border: 1px solid #557286;
+      background: #fff;
+      color: #223746;
+      text-align: left;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .choice.selected {
+      background: #eaf2f8;
+      border-color: #2f5f7a;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      cursor: pointer;
+      justify-self: start;
+    }
+
+    .btn:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn:focus-visible,
+    .choice:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .feedback {
+      display: none;
+      border: 1px solid #bcc7d3;
+      border-left: 4px solid #566d85;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 14px;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      margin-top: 4px;
+    }
+
+    .feedback.show { display: block; }
+
+    .explanation {
+      border: 1px solid var(--line);
+      border-left: 4px solid #6e5f88;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 16px;
+      display: none;
+      line-height: 1.9;
+      letter-spacing: 0.012em;
+      margin-top: 6px;
+    }
+
+    .explanation.show { display: block; }
+
+    .explanation strong {
+      font-weight: 800;
+    }
+
+    .scan-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .scan-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      color: #284c65;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px clamp(16px, 3vw, 30px) 18px;
+      border-top: 1px solid var(--line);
+      background: #faf7f2;
+    }
+
+    .nav button {
+      min-height: 44px;
+      border-radius: 9px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      font: inherit;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .nav button[disabled] { opacity: 0.45; cursor: default; }
+
+    .small { color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 760px) {
+      html { font-size: 19px; }
+      .scan-grid { grid-template-columns: 1fr 1fr; }
+      .page { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="lesson" aria-live="polite">
+    <header class="top">
+      <p class="kicker">Interactive Teaching Document</p>
+      <h1>Conciseness in Business Writing</h1>
+      <p class="meta">One exercise per page. Clear structure. Low cognitive load.</p>
+    </header>
+
+    <section class="progress-wrap">
+      <div class="progress-labels">
+        <span id="pageLabel">Page 1 of 18</span>
+        <span id="pageTitle" class="small">Why this matters</span>
+      </div>
+      <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    </section>
+
+    <section class="page active" data-title="Why this matters">
+      <h2>Conciseness reduces cognitive friction</h2>
+      <p>Decision-makers scan quickly. They look for these four items first:</p>
+      <div class="scan-grid">
+        <div class="scan-item">Purpose</div>
+        <div class="scan-item">Action</div>
+        <div class="scan-item">Deadline</div>
+        <div class="scan-item">Risk</div>
+      </div>
+      <p>If your message hides these, response time increases.</p>
+      <div class="concept"><strong>Concept:</strong> Conciseness means saying what matters in fewer, clearer words. You are not trying to make writing tiny. You are trying to make writing easy to understand fast.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 1: redundant pair">
+      <h2>Exercise 1</h2>
+      <div class="exercise" data-correct="A">
+        <p class="label">Original</p>
+        <p class="sentence">We need to combine together both reports before the deadline.</p>
+        <p><strong>Choose the best concise rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="Best choice. It keeps the meaning and removes repeated wording." type="button">A. We need to combine both reports before the deadline.</button>
+          <button class="choice" data-choice="B" data-feedback="This is understandable, but less clear than A because it adds an extra opener: together." type="button">B. Together we need to combine both reports before the deadline.</button>
+          <button class="choice" data-choice="C" data-feedback="This is the least clear option because it is longer and uses passive structure." type="button">C. We need both reports to be combined together before the deadline.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> ✨ The word <strong>combine</strong> already means <strong>put together</strong>. So “combine together” repeats the <strong>same idea</strong>. Extra words make reading slower. Helpful rule: if two words do one job, keep the <strong>clearest word</strong> and remove the extra one.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 2: completion adverb">
+      <h2>Exercise 2</h2>
+      <div class="exercise" data-correct="B">
+        <p class="label">Original</p>
+        <p class="sentence">She completely finished the project late last night.</p>
+        <p><strong>Choose the best concise rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="This is not the clearest choice because did finish sounds awkward and still wordy." type="button">A. She completely did finish the project late last night.</button>
+          <button class="choice" data-choice="B" data-feedback="Best choice. It is direct, natural, and keeps all needed meaning." type="button">B. She finished the project late last night.</button>
+          <button class="choice" data-choice="C" data-feedback="This is close, but complete repeats the idea already included in finished." type="button">C. She finished the complete project late last night.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> ✅ <strong>Finished</strong> already means the work is <strong>done</strong>. The word “completely” repeats that meaning. When you remove repeated words, the sentence becomes <strong>cleaner</strong> and easier to read. The message stays the same.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 3: time clutter">
+      <h2>Exercise 3</h2>
+      <div class="exercise" data-correct="C">
+        <p class="label">Original</p>
+        <p class="sentence">The store is currently open at this present time for customers.</p>
+        <p><strong>Choose the best concise rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="This is somewhat concise, but not the clearest because it keeps extra time words." type="button">A. The store is currently open for customers at this time.</button>
+          <button class="choice" data-choice="B" data-feedback="This is understandable, but it is heavier than needed and repeats time ideas." type="button">B. At this present time the store is currently open.</button>
+          <button class="choice" data-choice="C" data-feedback="Best choice. It gives the same message in the clearest form." type="button">C. The store is open.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> 🕒 In normal conversation, “The store is open” already means <strong>right now</strong>. Phrases like “currently” and “at this present time” add weight but no new meaning. Keep the sentence <strong>light</strong> and direct.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 4: message wrapper">
+      <h2>Exercise 4</h2>
+      <div class="exercise" data-correct="A">
+        <p class="label">Original</p>
+        <p class="sentence">Please revert back to me with your response at your earliest convenience.</p>
+        <p><strong>Choose the best concise rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="Best choice. Reply is one clear action word, so instructions are easy to follow." type="button">A. Please reply at your earliest convenience.</button>
+          <button class="choice" data-choice="B" data-feedback="This is less clear because it still repeats ideas like response and back." type="button">B. Please revert with your response back at your earliest convenience.</button>
+          <button class="choice" data-choice="C" data-feedback="This is polite, but it stays too long and repetitive for a quick business message." type="button">C. At your earliest convenience, please return your response back to me.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> 📩 “Revert back to me with your response” is long and repetitive. One verb, <strong>reply</strong>, gives the action faster. Clear writing helps the reader know <strong>what to do</strong> right away.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 5: passive to active">
+      <h2>Exercise 5</h2>
+      <div class="exercise" data-correct="B">
+        <p class="label">Original</p>
+        <p class="sentence">The project was completed by the team.</p>
+        <p><strong>Choose the clearest active version:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="This is shorter, but less clear because it hides who did the action." type="button">A. The project was completed.</button>
+          <button class="choice" data-choice="B" data-feedback="Best choice. It is active voice, so ownership and action are clear immediately." type="button">B. The team completed the project.</button>
+          <button class="choice" data-choice="C" data-feedback="This is understandable, but less clear than B because it is noun-heavy and passive." type="button">C. Completion of the project was done by the team.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> 👥 In <strong>active voice</strong>, we name the <strong>actor</strong> first: “The team completed the project.” That makes responsibility clear immediately. Readers should not have to hunt for who did the action.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 6: long sentence trim">
+      <h2>Exercise 6</h2>
+      <div class="exercise" data-correct="C">
+        <p class="label">Original</p>
+        <p class="sentence">In the event that you experience any issues with your account, please do not hesitate to reach out to our support team at your earliest possible convenience.</p>
+        <p><strong>Choose the strongest concise rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="This is polite, but not the clearest because it keeps several long filler phrases." type="button">A. In the event of account issues, do not hesitate to reach out to support at your earliest convenience.</button>
+          <button class="choice" data-choice="B" data-feedback="This is fairly concise, but less clear than C because the passive wording feels less natural." type="button">B. Please do not hesitate to contact support if issues are experienced.</button>
+          <button class="choice" data-choice="C" data-feedback="Best choice. It is direct, polite, and easy to understand quickly." type="button">C. If you have account issues, please contact our support team as soon as possible.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> ✂️ Long phrases like “In the event that” can become <strong>If</strong>. “Please do not hesitate to” can become <strong>please contact</strong>. Keep one clear time phrase, like <strong>as soon as possible</strong>. This keeps writing polite and easy to scan.</div>
+    </section>
+
+    <section class="page" data-title="Category: unbury the verb">
+      <h2>New category: unbury the verb</h2>
+      <div class="concept">
+        <p><strong>What this means:</strong> Sometimes writing hides the action inside a noun phrase like “make a decision” or “conduct a review.”</p>
+        <p><strong>Better approach:</strong> Use a direct verb like “decide” or “review.” This makes sentences shorter and clearer.</p>
+      </div>
+    </section>
+
+    <section class="page" data-title="Exercise 7: unbury decision">
+      <h2>Exercise 7</h2>
+      <div class="exercise" data-correct="B">
+        <p class="label">Original</p>
+        <p class="sentence">We will make a decision on the vendor tomorrow.</p>
+        <p><strong>Choose the clearest rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="This is understandable, but conduct a decision is unnatural and less clear." type="button">A. We will conduct a decision on the vendor tomorrow.</button>
+          <button class="choice" data-choice="B" data-feedback="Best choice. Decide is a strong verb that says the action directly." type="button">B. We will decide on the vendor tomorrow.</button>
+          <button class="choice" data-choice="C" data-feedback="This is longer and keeps the noun form instead of a direct verb." type="button">C. A decision will be made by us on the vendor tomorrow.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> 🚀 “Make a decision” is common, but <strong>decide</strong> is faster and clearer. Strong verbs help readers understand the <strong>action</strong> in one glance.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 8: conduct review">
+      <h2>Exercise 8</h2>
+      <div class="exercise" data-correct="A">
+        <p class="label">Original</p>
+        <p class="sentence">The team will conduct a review of the draft this afternoon.</p>
+        <p><strong>Choose the clearest rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="Best choice. Review is direct and removes extra helper words." type="button">A. The team will review the draft this afternoon.</button>
+          <button class="choice" data-choice="B" data-feedback="This keeps a long noun phrase, so it is less direct." type="button">B. The team will conduct a review regarding the draft this afternoon.</button>
+          <button class="choice" data-choice="C" data-feedback="This is grammatical, but it is passive and slower to read." type="button">C. A review of the draft will be conducted by the team this afternoon.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> 🔍 “Conduct a review” uses extra helper words. One verb, <strong>review</strong>, is enough. Fewer words make the sentence easier to process.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 9: give an explanation">
+      <h2>Exercise 9</h2>
+      <div class="exercise" data-correct="C">
+        <p class="label">Original</p>
+        <p class="sentence">Please give an explanation for the delay in the shipment.</p>
+        <p><strong>Choose the clearest rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="This keeps the long noun phrase and adds extra wording." type="button">A. Please provide an explanation in relation to the delay in shipment.</button>
+          <button class="choice" data-choice="B" data-feedback="This is close, but details for is less direct than explain." type="button">B. Please provide details for the shipment delay.</button>
+          <button class="choice" data-choice="C" data-feedback="Best choice. Explain is a direct verb and the meaning stays the same." type="button">C. Please explain the shipment delay.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> 🧠 “Give an explanation” can become <strong>explain</strong>. Turning noun phrases into verbs makes writing <strong>tighter</strong> and easier to understand.</div>
+    </section>
+
+    <section class="page" data-title="Category: there is / there are">
+      <h2>New category: remove there is / there are fillers</h2>
+      <div class="concept">
+        <p><strong>What this means:</strong> Sentences that begin with “There is” or “There are” often delay the real subject.</p>
+        <p><strong>Better approach:</strong> Start with the real thing or person. This makes the sentence stronger right away.</p>
+      </div>
+    </section>
+
+    <section class="page" data-title="Exercise 10: there are delays">
+      <h2>Exercise 10</h2>
+      <div class="exercise" data-correct="B">
+        <p class="label">Original</p>
+        <p class="sentence">There are several delays in the approval process.</p>
+        <p><strong>Choose the clearest rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="This keeps there are, so it still delays the main subject." type="button">A. There are now several delays in the approval process.</button>
+          <button class="choice" data-choice="B" data-feedback="Best choice. It starts with the real subject: several delays." type="button">B. Several delays are affecting the approval process.</button>
+          <button class="choice" data-choice="C" data-feedback="This is longer and less direct than B." type="button">C. In the approval process, there are several delays present.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> ⚡ “There are” is a soft starter. Begin with the real subject, <strong>several delays</strong>, so the key issue appears immediately.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 11: there is a need">
+      <h2>Exercise 11</h2>
+      <div class="exercise" data-correct="A">
+        <p class="label">Original</p>
+        <p class="sentence">There is a need for the team to update the dashboard weekly.</p>
+        <p><strong>Choose the clearest rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="Best choice. It says who must act and what they must do." type="button">A. The team needs to update the dashboard weekly.</button>
+          <button class="choice" data-choice="B" data-feedback="This keeps there is, so the sentence still starts weakly." type="button">B. There is a weekly need for dashboard updates by the team.</button>
+          <button class="choice" data-choice="C" data-feedback="This is wordy and less natural than A." type="button">C. A need exists for the dashboard to be updated weekly by the team.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> 👤 “There is a need for…” hides who must act. “The team needs to…” shows <strong>ownership</strong> clearly, which is important in business writing.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 12: there are two risks">
+      <h2>Exercise 12</h2>
+      <div class="exercise" data-correct="C">
+        <p class="label">Original</p>
+        <p class="sentence">There are two risks that we should flag before launch.</p>
+        <p><strong>Choose the clearest rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="This is understandable, but it still starts with there are." type="button">A. There are two risks we should flag before launch.</button>
+          <button class="choice" data-choice="B" data-feedback="This is close, but concern can feel vague. Risks is more precise." type="button">B. We should flag two concerns before launch.</button>
+          <button class="choice" data-choice="C" data-feedback="Best choice. It starts with we should flag and keeps the key noun risks." type="button">C. We should flag two risks before launch.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> 🧭 Start with the action: <strong>We should flag</strong>. Then add the detail: <strong>two risks</strong>. This order helps readers see what to do first.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 13: mixed practice">
+      <h2>Exercise 13</h2>
+      <div class="exercise" data-correct="B">
+        <p class="label">Original</p>
+        <p class="sentence">There was a discussion held by the team about making an improvement to onboarding.</p>
+        <p><strong>Choose the clearest rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="This is shorter, but still passive and noun-heavy." type="button">A. A discussion was held by the team about onboarding improvements.</button>
+          <button class="choice" data-choice="B" data-feedback="Best choice. It removes the filler opener and uses strong verbs: discussed and improve." type="button">B. The team discussed how to improve onboarding.</button>
+          <button class="choice" data-choice="C" data-feedback="This is understandable, but held a discussion is still heavier than discussed." type="button">C. The team held a discussion on improving onboarding.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> 🛠️ This sentence had three issues: a filler opener, passive structure, and buried verbs. The best rewrite names the <strong>actor</strong> first and uses direct verbs like <strong>discussed</strong> and <strong>improve</strong>.</div>
+    </section>
+
+    <section class="page" data-title="Exercise 14: mixed practice">
+      <h2>Exercise 14</h2>
+      <div class="exercise" data-correct="A">
+        <p class="label">Original</p>
+        <p class="sentence">There is an expectation that the manager will provide an explanation of the budget change.</p>
+        <p><strong>Choose the clearest rewrite:</strong></p>
+        <div class="choices">
+          <button class="choice" data-choice="A" data-feedback="Best choice. It removes there is and replaces provide an explanation with explain." type="button">A. The manager is expected to explain the budget change.</button>
+          <button class="choice" data-choice="B" data-feedback="This is understandable, but there is still delays the real subject." type="button">B. There is an expectation for the manager to explain the budget change.</button>
+          <button class="choice" data-choice="C" data-feedback="This is longer and less direct than A." type="button">C. An explanation of the budget change is expected to be provided by the manager.</button>
+        </div>
+        <button class="btn check" type="button">Check</button>
+        <div class="feedback"></div>
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> 📌 Strong business writing names the <strong>person</strong> and <strong>action</strong> quickly. “The manager is expected to explain…” is clear, direct, and easy to act on.</div>
+    </section>
+
+    <section class="page" data-title="Final checklist">
+      <h2>Before you send any business message</h2>
+      <div class="concept">
+        <p><strong>Checklist:</strong></p>
+        <p>1) Can a reader find purpose, action, deadline, and risk in one scan?</p>
+        <p>2) Did you remove wrappers such as “We are writing to inform you that”?</p>
+        <p>3) Did you replace noun-heavy phrases with strong verbs?</p>
+        <p>4) Did you remove weak openers like “there is” and “there are” when possible?</p>
+        <p>5) Did you use active voice where ownership matters?</p>
+      </div>
+      <p>Use this sequence: <strong>Cut repetition → simplify phrasing → clarify actor → verify action and deadline.</strong> Think of it like cleaning your room: first remove duplicates, then organize what is left, then label who does what, then check the due date.</p>
+    </section>
+
+    <footer class="nav">
+      <button id="prevBtn" type="button">Previous</button>
+      <span class="small">One exercise per page</span>
+      <button id="nextBtn" type="button">Next</button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const pages = Array.from(document.querySelectorAll('.page'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const pageLabel = document.getElementById('pageLabel');
+      const pageTitle = document.getElementById('pageTitle');
+      const progressBar = document.getElementById('progressBar');
+
+      let pageIndex = 0;
+      const checkedPages = {};
+
+      function isExercisePage(index) {
+        return Boolean(pages[index].querySelector('.exercise'));
+      }
+
+      function renderPage() {
+        pages.forEach((page, idx) => page.classList.toggle('active', idx === pageIndex));
+
+        const total = pages.length;
+        pageLabel.textContent = 'Page ' + (pageIndex + 1) + ' of ' + total;
+        pageTitle.textContent = pages[pageIndex].dataset.title || '';
+        progressBar.style.width = (((pageIndex + 1) / total) * 100) + '%';
+
+        prevBtn.disabled = pageIndex === 0;
+        if (pageIndex === total - 1) {
+          nextBtn.disabled = true;
+        } else if (isExercisePage(pageIndex)) {
+          nextBtn.disabled = !checkedPages[pageIndex];
+        } else {
+          nextBtn.disabled = false;
+        }
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (pageIndex > 0) {
+          pageIndex -= 1;
+          renderPage();
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (pageIndex < pages.length - 1) {
+          pageIndex += 1;
+          renderPage();
+        }
+      });
+
+      document.querySelectorAll('.exercise').forEach(function (exercise) {
+        let selected = null;
+        const choices = Array.from(exercise.querySelectorAll('.choice'));
+        const checkBtn = exercise.querySelector('.check');
+        const feedback = exercise.querySelector('.feedback');
+        const explanation = exercise.parentElement.querySelector('.explanation');
+        const correct = exercise.dataset.correct;
+        const pageEl = exercise.closest('.page');
+        const pageNumber = pages.indexOf(pageEl);
+
+        choices.forEach(function (choice) {
+          choice.addEventListener('click', function () {
+            selected = choice.dataset.choice;
+            choices.forEach(function (btn) { btn.classList.remove('selected'); });
+            choice.classList.add('selected');
+            feedback.classList.remove('show');
+            feedback.textContent = '';
+            checkedPages[pageNumber] = false;
+            if (pageIndex === pageNumber) {
+              nextBtn.disabled = true;
+            }
+            if (explanation) {
+              explanation.classList.remove('show');
+            }
+          });
+        });
+
+        checkBtn.addEventListener('click', function () {
+          if (!selected) {
+            feedback.textContent = 'Pick one answer first, then press Check.';
+            feedback.classList.add('show');
+            return;
+          }
+
+          const selectedChoice = choices.find(function (btn) { return btn.dataset.choice === selected; });
+          const selectedFeedback = selectedChoice ? selectedChoice.dataset.feedback : '';
+
+          if (selected === correct) {
+            feedback.innerHTML = '<strong>Correct answer.</strong><br><strong>Why this works:</strong> ' + selectedFeedback;
+          } else {
+            feedback.innerHTML = '<strong>Not the best answer for this lesson goal.</strong><br><strong>Why:</strong> ' + selectedFeedback + '<br><strong>Focus:</strong> Choose the option that is most clear and direct, not just shorter.';
+          }
+          feedback.classList.add('show');
+          checkedPages[pageNumber] = true;
+          if (explanation) {
+            explanation.classList.add('show');
+          }
+          if (pageIndex === pageNumber && pageIndex < pages.length - 1) {
+            nextBtn.disabled = false;
+          }
+        });
+      });
+
+      renderPage();
+    })();
+  </script>
+</body>
+</html>
